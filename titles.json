@@ -1,0 +1,480 @@
+{
+  "languages": {
+    "en": {
+      "heading": "Write a second title for \"{title}\" in this chuuni tone (examples, draw {draw} of {draws})",
+      "example": "{thing}: {title}",
+      "rules": [
+        "Borrow only the tone. Start from a detail that only this piece has. Reuse neither an example's distinctive words nor its structure.",
+        "Keep it short, like the name of a song: five words at most. It may be a summons, but not a sentence that explains.",
+        "The grander the better, and in dead earnest: raise what is in the piece to myth, with no wink and no explanation.",
+        "Let every grand word grow out of this piece: its story, a scene or one of its twelve words. Borrow no title, character, move or line from an existing work, and name no real person, group, brand, religion (its gods, figures and scriptures included), disaster or illness.",
+        "Write it in the language the user speaks with you, whatever language these examples and the piece's own title are in. Where they have asked for a word, a style or another language, follow that first.",
+        "The piece's own title stays as it is. This one goes into the project's top-level comment, after what is there (in compose.py, song.project['comment'] before the save)."
+      ]
+    },
+    "zh-TW": {
+      "heading": "參考這種調調，替「{title}」另取一個日系中二曲名（例子第 {draw} 組，共 {draws} 組）",
+      "example": "{thing}：{title}",
+      "rules": [
+        "只學調調。先從這首曲子裡挑一個它獨有的細節，再從那裡寫起；別沿用例子的招牌字眼，也別沿用它的句型。",
+        "短，像動畫主題曲的曲名：十個字以內，外文別名不算。它是一個名字，不是句子、對句或詩句；可以是一聲呼喚。",
+        "越浮誇越好，而且一本正經：把曲子裡的東西升格成神話，不吐槽，不解釋。口氣是日系的中二，不是武俠或仙俠。",
+        "浮誇的字眼要從這首曲子裡找：它的故事、它的場景，或十二個詞裡的一個。別借現有作品的名稱、角色、招式或台詞，也別寫真實的人、團體、品牌、宗教（連同它的神、人物和經典）、災難或疾病。",
+        "用使用者跟你說話的語言來寫，不管這些例子和曲子原本的曲名是哪種語言。使用者說過想要什麼字眼、風格或別的語言，就以使用者說的為準。",
+        "曲子原本的曲名不變。把新曲名寫進專案最上層的 comment，接在原有的內容後面（在 compose.py 裡，存檔前寫進 song.project['comment']）。"
+      ]
+    },
+    "zh-CN": {
+      "heading": "参考这种调调，给“{title}”另起一个日系中二曲名（例子第 {draw} 组，共 {draws} 组）",
+      "example": "{thing}：{title}",
+      "rules": [
+        "只学调调。先从这首曲子里挑一个它独有的细节，再从那里写起；别沿用例子的招牌字眼，也别沿用它的句型。",
+        "短，像动画主题曲的曲名：十个字以内，外文别名不算。它是一个名字，不是句子、对联或诗句；可以是一声呼唤。",
+        "越浮夸越好，而且一本正经：把曲子里的东西升格成神话，不吐槽，不解释。要有日系中二的味道，别写成武侠或仙侠风。",
+        "浮夸的字眼要从这首曲子里找：它的故事、它的场景，或十二个词里的一个。别借用现有作品的名称、角色、招式或台词，也别写真实的人、团体、品牌、宗教（连同它的神、人物和经典）、灾难或疾病。",
+        "用户用什么语言跟你说话，就用什么语言来写，不管这些例子和曲子原来的曲名是哪种语言。用户说过想要什么字眼、风格或别的语言，就以用户说的为准。",
+        "曲子原来的曲名不变。把新曲名写进项目顶层的 comment 字段，接在原有内容后面（在 compose.py 里，保存前写进 song.project['comment']）。"
+      ]
+    },
+    "ja": {
+      "heading": "「{title}」に、この調子で中二な題名をもうひとつ（作例 {draw}/{draws}）",
+      "example": "{thing}：{title}",
+      "rules": [
+        "まねるのは調子だけ。まず、この曲ならではのものを一つ選び、そこから考える。例の特徴的な言葉も、その型も借りない。",
+        "曲の題名らしく、短く。読みを除いて十文字以内。短い呼びかけはよいが、文章にはしない。",
+        "大げさなほどよい。ただし大まじめに。曲の中のものを神話に格上げし、照れも種明かしもなし。",
+        "大げさな言葉は、その曲から生まれたものにする。物語、場面、十二の言葉のどれか。既存の作品の題名、登場人物、技の名、台詞は借りず、実在の人物、団体、ブランド、宗教（その神々、人物、経典も）、災害、病気も使わない。",
+        "例や曲の本来の題名がどの言語でも、ユーザーがあなたと話している言語で書く。言葉や作風、別の言語の指定があれば、それを優先する。",
+        "曲の本来の題名は変えない。こちらはプロジェクト最上位の comment に、すでにある内容の後に続けて書く（compose.py では、保存の前に song.project['comment']）。"
+      ]
+    },
+    "ko": {
+      "heading": "\"{title}\"에 일본 애니풍 중2병 제목을 하나 더, 이런 분위기로 (예시 {draw}/{draws})",
+      "example": "{thing}: {title}",
+      "rules": [
+        "빌리는 것은 분위기뿐이다. 이 곡에만 있는 디테일을 하나 골라 거기서 시작한다. 예시의 특징적인 말도, 그 문형도 쓰지 않는다.",
+        "노래 제목처럼 짧게. 네 단어 이내이고, 뒤에 붙이는 한자나 외국어 별칭은 세지 않는다. 짧게 외치는 말은 괜찮지만 설명하는 문장은 안 된다.",
+        "거창할수록 좋다. 단, 더없이 진지하게. 곡 속의 것을 신화로 끌어올리고, 웃음기도 해설도 넣지 않는다.",
+        "거창한 말은 이 곡에서 나온 것이어야 한다. 이야기, 장면, 열두 단어 가운데 하나. 기존 작품의 제목, 등장인물, 기술 이름, 대사를 빌리지 않고, 실존하는 인물, 단체, 브랜드, 종교(그 신과 인물, 경전도), 재해, 질병도 쓰지 않는다.",
+        "예시나 곡의 원래 제목이 어느 언어이든, 사용자가 당신과 이야기하는 언어로 쓴다. 사용자가 특정 표현이나 분위기, 언어를 요청했다면 그 요청을 우선한다.",
+        "곡의 원래 제목은 바꾸지 않는다. 이 제목은 프로젝트 최상위의 comment에, 이미 있는 내용 뒤에 이어서 쓴다(compose.py에서는 저장하기 전의 song.project['comment'])."
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "requiem",
+      "en": {
+        "thing": "a melted ice lolly",
+        "title": "Azurite Requiem"
+      },
+      "zh-TW": {
+        "thing": "融化的冰棒",
+        "title": "蒼藍鎮魂曲"
+      },
+      "zh-CN": {
+        "thing": "融化的冰棍",
+        "title": "苍蓝镇魂曲"
+      },
+      "ja": {
+        "thing": "溶けたアイス",
+        "title": "蒼藍の鎮魂歌（レクイエム）"
+      },
+      "ko": {
+        "thing": "녹아내린 아이스바",
+        "title": "청람의 진혼곡(레퀴엠)"
+      }
+    },
+    {
+      "id": "rondo",
+      "en": {
+        "thing": "an electric fan",
+        "title": "Tempest Rondo"
+      },
+      "zh-TW": {
+        "thing": "電風扇",
+        "title": "暴風輪舞曲"
+      },
+      "zh-CN": {
+        "thing": "电风扇",
+        "title": "暴风轮舞曲"
+      },
+      "ja": {
+        "thing": "扇風機",
+        "title": "暴風の輪舞曲（ロンド）"
+      },
+      "ko": {
+        "thing": "선풍기",
+        "title": "폭풍의 론도"
+      }
+    },
+    {
+      "id": "concerto",
+      "en": {
+        "thing": "the traffic lights",
+        "title": "Concerto of Emerald and Crimson"
+      },
+      "zh-TW": {
+        "thing": "紅綠燈",
+        "title": "翠與緋的協奏曲"
+      },
+      "zh-CN": {
+        "thing": "红绿灯",
+        "title": "翠与绯的协奏曲"
+      },
+      "ja": {
+        "thing": "信号機",
+        "title": "翠と緋の協奏曲（コンチェルト）"
+      },
+      "ko": {
+        "thing": "신호등",
+        "title": "비취와 진홍의 협주곡"
+      }
+    },
+    {
+      "id": "movement-zero",
+      "en": {
+        "thing": "a Monday morning",
+        "title": "Ashen Daybreak, Movement Zero"
+      },
+      "zh-TW": {
+        "thing": "星期一早晨",
+        "title": "灰燼黎明·第零樂章"
+      },
+      "zh-CN": {
+        "thing": "星期一早晨",
+        "title": "灰烬黎明·第零乐章"
+      },
+      "ja": {
+        "thing": "月曜の朝",
+        "title": "灰の黎明・第零楽章"
+      },
+      "ko": {
+        "thing": "월요일 아침",
+        "title": "잿빛 여명, 제0악장"
+      }
+    },
+    {
+      "id": "two-tongues",
+      "en": {
+        "thing": "a washing machine",
+        "title": "White Vortex ~Weisser Mahlstrom~"
+      },
+      "zh-TW": {
+        "thing": "洗衣機",
+        "title": "純白漩渦《Weisser Mahlstrom》"
+      },
+      "zh-CN": {
+        "thing": "洗衣机",
+        "title": "纯白漩涡《Weisser Mahlstrom》"
+      },
+      "ja": {
+        "thing": "洗濯機",
+        "title": "純白の渦《ヴァイサー・マールシュトローム》"
+      },
+      "ko": {
+        "thing": "세탁기",
+        "title": "순백의 소용돌이 ~Weisser Mahlstrom~"
+      }
+    },
+    {
+      "id": "jet-black",
+      "en": {
+        "thing": "black coffee",
+        "title": "Jet-Black Awakening"
+      },
+      "zh-TW": {
+        "thing": "黑咖啡",
+        "title": "漆黑覺醒"
+      },
+      "zh-CN": {
+        "thing": "黑咖啡",
+        "title": "漆黑觉醒"
+      },
+      "ja": {
+        "thing": "ブラックコーヒー",
+        "title": "漆黒の覚醒"
+      },
+      "ko": {
+        "thing": "블랙커피",
+        "title": "칠흑의 각성"
+      }
+    },
+    {
+      "id": "empress",
+      "en": {
+        "thing": "the office air conditioner",
+        "title": "Empress of the Permafrost"
+      },
+      "zh-TW": {
+        "thing": "會議室的冷氣",
+        "title": "永久凍土的女帝"
+      },
+      "zh-CN": {
+        "thing": "会议室的空调",
+        "title": "永久冻土的女帝"
+      },
+      "ja": {
+        "thing": "会議室の冷房",
+        "title": "永久凍土の女帝"
+      },
+      "ko": {
+        "thing": "회의실 에어컨",
+        "title": "영구동토의 여제"
+      }
+    },
+    {
+      "id": "forbidden",
+      "en": {
+        "thing": "a microwave oven",
+        "title": "Forbidden Sixty Seconds"
+      },
+      "zh-TW": {
+        "thing": "微波爐",
+        "title": "禁忌的六十秒"
+      },
+      "zh-CN": {
+        "thing": "微波炉",
+        "title": "禁忌的六十秒"
+      },
+      "ja": {
+        "thing": "電子レンジ",
+        "title": "禁断の六十秒"
+      },
+      "ko": {
+        "thing": "전자레인지",
+        "title": "금단의 60초"
+      }
+    },
+    {
+      "id": "numbered-gate",
+      "en": {
+        "thing": "a lift that stops at the seventeenth floor",
+        "title": "The Seventeenth Gate"
+      },
+      "zh-TW": {
+        "thing": "停在十七樓的電梯",
+        "title": "第十七之門"
+      },
+      "zh-CN": {
+        "thing": "停在十七楼的电梯",
+        "title": "第十七之门"
+      },
+      "ja": {
+        "thing": "十七階に着いたエレベーター",
+        "title": "第十七の門"
+      },
+      "ko": {
+        "thing": "17층에 멈춘 엘리베이터",
+        "title": "제17의 문"
+      }
+    },
+    {
+      "id": "awaken",
+      "en": {
+        "thing": "the pudding at the back of the fridge",
+        "title": "Awaken, Golden Fiend"
+      },
+      "zh-TW": {
+        "thing": "冰箱深處的布丁",
+        "title": "甦醒吧，黃金魔神"
+      },
+      "zh-CN": {
+        "thing": "冰箱深处的布丁",
+        "title": "苏醒吧，黄金魔神"
+      },
+      "ja": {
+        "thing": "冷蔵庫の奥のプリン",
+        "title": "目覚めよ、黄金の魔神"
+      },
+      "ko": {
+        "thing": "냉장고 구석의 푸딩",
+        "title": "깨어나라, 황금의 마신"
+      }
+    },
+    {
+      "id": "of-the-end",
+      "en": {
+        "thing": "the last train",
+        "title": "Steel Beast of the End"
+      },
+      "zh-TW": {
+        "thing": "末班車",
+        "title": "終焉鋼獸"
+      },
+      "zh-CN": {
+        "thing": "末班车",
+        "title": "终焉钢兽"
+      },
+      "ja": {
+        "thing": "終電",
+        "title": "終焉ノ鋼獣"
+      },
+      "ko": {
+        "thing": "막차",
+        "title": "종언의 강철 마수"
+      }
+    },
+    {
+      "id": "lament",
+      "en": {
+        "thing": "an afternoon shower",
+        "title": "Lament of the Heavens"
+      },
+      "zh-TW": {
+        "thing": "午後雷陣雨",
+        "title": "蒼天慟哭"
+      },
+      "zh-CN": {
+        "thing": "午后雷阵雨",
+        "title": "苍天恸哭"
+      },
+      "ja": {
+        "thing": "夕立",
+        "title": "蒼天の慟哭"
+      },
+      "ko": {
+        "thing": "오후의 소나기",
+        "title": "창천의 통곡"
+      }
+    },
+    {
+      "id": "abyss",
+      "en": {
+        "thing": "nodding off in class",
+        "title": "Abyssal Undertow"
+      },
+      "zh-TW": {
+        "thing": "上課打瞌睡",
+        "title": "深淵引力"
+      },
+      "zh-CN": {
+        "thing": "上课打瞌睡",
+        "title": "深渊引力"
+      },
+      "ja": {
+        "thing": "授業中の眠気",
+        "title": "深淵ノ引力"
+      },
+      "ko": {
+        "thing": "수업 시간에 꾸벅꾸벅 졸기",
+        "title": "심연인력(深淵引力)"
+      }
+    },
+    {
+      "id": "undying",
+      "en": {
+        "thing": "a shop that never closes",
+        "title": "Undying Sanctuary"
+      },
+      "zh-TW": {
+        "thing": "不打烊的便利商店",
+        "title": "不滅聖域"
+      },
+      "zh-CN": {
+        "thing": "不打烊的便利店",
+        "title": "不灭圣域"
+      },
+      "ja": {
+        "thing": "年中無休のコンビニ",
+        "title": "不滅の聖域"
+      },
+      "ko": {
+        "thing": "연중무휴 편의점",
+        "title": "불멸의 성역"
+      }
+    },
+    {
+      "id": "eve",
+      "en": {
+        "thing": "the night before an exam",
+        "title": "Eve of Doomsday"
+      },
+      "zh-TW": {
+        "thing": "考試前一晚",
+        "title": "終末前夜"
+      },
+      "zh-CN": {
+        "thing": "考试前一晚",
+        "title": "终末前夜"
+      },
+      "ja": {
+        "thing": "試験の前の晩",
+        "title": "終末前夜"
+      },
+      "ko": {
+        "thing": "시험 전날 밤",
+        "title": "종말 전야"
+      }
+    },
+    {
+      "id": "paradox",
+      "en": {
+        "thing": "a remote control that has vanished",
+        "title": "Nihil Paradox"
+      },
+      "zh-TW": {
+        "thing": "消失的遙控器",
+        "title": "虛空Paradox"
+      },
+      "zh-CN": {
+        "thing": "消失的遥控器",
+        "title": "虚空Paradox"
+      },
+      "ja": {
+        "thing": "消えたリモコン",
+        "title": "虚空パラドックス"
+      },
+      "ko": {
+        "thing": "사라진 리모컨",
+        "title": "허공의 패러독스"
+      }
+    },
+    {
+      "id": "devourer",
+      "en": {
+        "thing": "an all-nighter",
+        "title": "Devourer of Dawn"
+      },
+      "zh-TW": {
+        "thing": "熬夜",
+        "title": "吞噬黎明"
+      },
+      "zh-CN": {
+        "thing": "熬夜",
+        "title": "吞噬黎明"
+      },
+      "ja": {
+        "thing": "徹夜",
+        "title": "暁を喰らう者"
+      },
+      "ko": {
+        "thing": "밤샘",
+        "title": "여명을 삼키는 자"
+      }
+    },
+    {
+      "id": "condemned",
+      "en": {
+        "thing": "a barber's scissors",
+        "title": "Twin Blades of Retribution"
+      },
+      "zh-TW": {
+        "thing": "理髮師的剪刀",
+        "title": "斷罪雙刃"
+      },
+      "zh-CN": {
+        "thing": "理发师的剪刀",
+        "title": "断罪双刃"
+      },
+      "ja": {
+        "thing": "床屋の鋏",
+        "title": "断罪の双刃"
+      },
+      "ko": {
+        "thing": "이발사의 가위",
+        "title": "단죄쌍인(斷罪雙刃)"
+      }
+    }
+  ]
+}

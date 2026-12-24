@@ -1,0 +1,10 @@
+# What trying the plugin leaves here: configurations and run folders hold the paths of the computer they were made on.
+# In a plugin of your own, give each data file a line like the one for titles.json, or git leaves it out too.
+/*.json
+!/music-skill-plugin.json
+!/titles.json
+run-*/
+
+# Python
+__pycache__/
+*.pyc

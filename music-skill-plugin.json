@@ -1,0 +1,45 @@
+{
+  "interface": 1,
+  "name": "chuuni-titles",
+  "version": "1.0.0",
+  "author": "owoevan-dev",
+  "license": "MIT",
+  "homepage": "https://github.com/owoevan-dev/chuuni-titles",
+  "description": "A second title for a piece, beside its own, as short as a song's name and as wildly dramatic as Japanese chuuni gets: a deliberately silly plugin, and a small whole example of one that runs code.",
+  "needs": {
+    "skill": ">=0.18"
+  },
+  "runs_code": true,
+  "entry": "plugin_entry.py",
+  "timeout_s": 60,
+  "provides": {
+    "commands": {
+      "title": {
+        "help": "the tone of short, wildly dramatic (Japanese chuuni) titles, in six examples drawn for a piece, to write it a second, joke title of its own; the piece keeps its own title and none of its music changes",
+        "step": "words",
+        "args": [
+          {
+            "name": "--title",
+            "type": "text",
+            "help": "the piece's own title"
+          },
+          {
+            "name": "--language",
+            "type": "text",
+            "help": "the language the user speaks with you, as a code (such as en, zh-TW, zh-CN, ja or ko): write the second title in it. The examples are in it too where it is one of these five, in English for any other; without it, the title's letters choose"
+          },
+          {
+            "name": "--draw",
+            "type": "number",
+            "help": "a whole number from 1: 2 and 3 for six other examples each, 4 for those of 1 again; without it, 1"
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "plugin_entry.py": "528c03e64042f346ed958b30c93d54807678277c0cf91ca7febb274fe739cddb",
+    "titles.json": "d6648949bbfdef8a8ece9bb6f11b384a707456fef0082119d44fe04deaa2a1f7",
+    "LICENSE": "f854f000d34b6203f588ae8f49146fc40e059e4126c24dd8eb9a5beb8f778ae1"
+  }
+}
