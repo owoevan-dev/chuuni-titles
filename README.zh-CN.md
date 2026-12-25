@@ -1,22 +1,67 @@
-# chuuni-titles
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
+    <img src="assets/brand/logo.svg" alt="chuuni-titles" width="440">
+  </picture>
+</p>
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <strong>简体中文</strong> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a>
+</p>
 
-[music-skill](https://github.com/owoevan-dev/music-skill) 的插件：在原有曲名之外，给每首新曲子再起一个日系中二曲名，短得像歌名，浮夸到底。
+<p align="center">
+  <a href="https://github.com/owoevan-dev/chuuni-titles/actions/workflows/tests.yml"><img src="https://github.com/owoevan-dev/chuuni-titles/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111111" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-111111" alt="Python 3.10 or newer">
+  <a href="https://github.com/owoevan-dev/music-skill"><img src="https://img.shields.io/badge/music--skill-0.18%2B-111111" alt="music-skill 0.18 or newer"></a>
+</p>
 
-| 曲子 | 第二个曲名 |
-| --- | --- |
-| 雨后的便利店 | 倒悬的不夜城 |
-| 猫咪午睡 | 琥珀暴君的停战协定 |
-| 洗衣日 | 千旗凯旋 |
+<p align="center"><strong>这是一个示范用的项目：一个完整的、可以照着写的 music-skill 插件。</strong></p>
 
-这里的中二，就是一本正经地把曲子里的东西写成神话：积水里的便利店，是倒悬的不夜城；猫合上琥珀色的眼睛，是暴君签下了停战协定；晾在阳台上的衣服，是凯旋的千面战旗。
+它做的事很简单：用 [music-skill](https://github.com/owoevan-dev/music-skill/blob/main/README.zh-CN.md) 做的每首新曲子，除了原来的曲名，再多起一个日系中二曲名，短得像歌名，浮夸到底。原来的曲名和音乐都不会变。
 
-这是个玩笑，故意做得这么傻。它同时也是一个完整的、会运行代码的 music-skill 插件，程序用 Python 写成，不到一百行，想自己写插件时可以拿来读。
+| 曲子写的是 | 中二曲名 |
+|---|---|
+| 黑咖啡 | 漆黑觉醒 |
+| 会议室的空调 | 永久冻土的女帝 |
+| 微波炉 | 禁忌的六十秒 |
+| 末班车 | 终焉钢兽 |
+| 冰箱深处的布丁 | 苏醒吧，黄金魔神 |
+| 停在十七楼的电梯 | 第十七之门 |
 
-## 它做什么
+这六个出自插件附带的十八个例子，只用来示范调调；agent 会给你的每首曲子另外起一个。
 
-它只有一条命令：给你看这种调调。它按曲名抽出六个例子，后面跟着六条起名原则。它自己不生成曲名，也没有要填空的模板：你的 agent（或你自己）读完后，专门为这首曲子写一个。
+## 它能做什么
+
+- **沿用曲名的语言**：原来的曲名是什么语言，中二曲名就用什么语言。例子有英文、繁体中文、简体中文、日文、韩文五种，其他语言会显示英文例子。
+- **以你的要求为准**：想要什么字眼、风格或别的语言，跟 agent 说就好。
+- **自动、先问、关掉**：每首都起、你同意才起，或者完全不起，[跟 agent 说一声](#using)就能换。
+- **只在你的电脑上运行**：不联网，不需要其他软件包，也不会改动你的项目。中二曲名由 agent 写进项目的 `comment`。
+
+## 快速开始
+
+1. 先装好 [music-skill](https://github.com/owoevan-dev/music-skill/blob/main/README.zh-CN.md) 0.18.0 或更新的版本。
+2. 跟你的 agent 说：
+
+   > 安装 music-skill 插件 https://github.com/owoevan-dev/chuuni-titles 的 v1.0.0，并启用它的程序。以后每首新曲子都直接用它多起一个曲名，不用问我；这件事也记进我给你的固定指示，以后的对话里也照做。
+
+3. 照常让 agent 做曲子。交付时，它会把两个曲名都告诉你。
+
+## 工作原理
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow.zh-CN-dark.svg">
+    <img src="docs/images/flow.zh-CN.svg" alt="曲名、抽例子、写、放好" width="830">
+  </picture>
+</p>
+
+<details>
+<summary><b>命令和它打印的内容</b></summary>
 
 ```text
 python "<skill>/scripts/studio.py" run chuuni-titles title --title "雨后的便利店" --language zh-CN --config ~/.music-skill/titles-enabled.json
@@ -32,49 +77,67 @@ python "<skill>/scripts/studio.py" run chuuni-titles title --title "雨后的便
   熬夜：吞噬黎明
 ```
 
-接下来就是那六条原则。全部内容会保存在这次执行生成的文件夹里，文件名是 `titles.txt`。
+后面跟着六条原则。同一个曲名每次都抽到同样的六个例子，用 `--draw 2` 和 `--draw 3` 可以抽到另外十二个。`--language` 说明曲名是什么语言，不写的话就看曲名的文字判断，这时简体中文的曲名会显示繁体中文的例子。
 
-- **曲子原来的曲名不变**。第二个曲名由写的人加进项目的 `comment`，那个字段不影响演奏，所以音乐不会变。插件本身不会改动任何项目。
-- **用你的语言**。你用什么语言跟 agent 说话，第二个曲名就用什么语言，不管曲子原来的曲名是哪种语言。agent 会通过命令行参数指定你使用的语言（例如 `--language zh-CN`）。
-- **以你的要求为准**。想要什么字眼、风格或语言，跟 agent 说就好。
-- 同一个曲名每次都抽到同样六个例子。`--draw 2` 和 `--draw 3` 是另外十二个。
-- 例子有英文、繁体中文、简体中文、日文、韩文五种，agent 告诉它哪一种就用哪一种。其他语言会显示英文例子：例子只用来示范调调，换成别的语言也通。没有告诉它语言时，就看曲名的文字：有假名用日文，有韩文字母用韩文，两者都没有但有汉字用繁体中文，其余用英文。
-- 不联网，不需要其他软件包，只写进那次执行的文件夹。
+</details>
 
-## 安装
+## 自己动手做一个
 
-需要 music-skill 0.18.0 及以上版本（0.17 会拒绝它，错误信息提到 `provides.commands.title`）。直接跟你的 agent 说：
+想写会运行代码的插件，可以从这几个文件抄起。程序用 Python 写成，不到一百行。
 
-> 安装 music-skill 插件 https://github.com/owoevan-dev/chuuni-titles 的 v1.0.0，并启用它的程序。以后每首新曲子都直接用它多起一个曲名，不用问我；这件事也记进我给你的固定指示，之后的对话才会照做。
+| 文件 | 里面有什么 |
+|---|---|
+| [music-skill-plugin.json](music-skill-plugin.json) | 清单（manifest）：命令和它的选项、它在工作流程的哪一步起作用、每个要安装的文件的哈希 |
+| [plugin_entry.py](plugin_entry.py) | 程序：读任务文件、只做一件事、留下结果；做不了时，用一句话说清楚该怎么改 |
+| [titles.json](titles.json) | 数据：五种语言的例子和原则。换掉它们，就是另一种调调 |
+| [tests/test_titles.py](tests/test_titles.py) | 测试：没有 music-skill 也能运行 |
+| [plugins.md](https://github.com/owoevan-dev/music-skill/blob/main/skills/music-production/references/plugins.md) | music-skill 的插件指南（英文） |
 
-这样就好了，之后 agent 会自动给每首新曲子多起一个中二曲名。想改成每次先问你，或者想关掉，看[三种用法](#三种用法)。
+改过之后，在插件的文件夹里重算哈希，再运行测试（`<skill>` 是 music-skill 的文件夹，见[手动安装](#install)）：
 
-或者自己来。`<skill>` 是 music-skill 装在你电脑上的文件夹，例如 `$HOME/.claude/skills/music-production`（PowerShell 和 bash 都认得 `$HOME`）；`<config.json>` 是它安装时写好的配置文件，例如 `~/.music-skill/local-config.json`。下面这一行还不会安装：它会显示这个插件是什么、会装哪些文件，最后告诉你怎么安装这个提交对应的版本。通常是再执行一行命令，照着做就装好了。
+```text
+python "<skill>/scripts/studio.py" plugin check . --write-files
+python -m unittest discover -s tests
+```
+
+## 更多内容
+
+<a id="install"></a>
+
+<details>
+<summary><b>手动安装</b></summary>
+
+`<skill>` 是 music-skill 装在你电脑上的文件夹，例如 `$HOME/.claude/skills/music-production`；`<config.json>` 是它安装时写好的配置文件，例如 `~/.music-skill/local-config.json`。下面这一行还不会安装：它会显示这个插件是什么、会装哪些文件，最后告诉你怎么安装这个提交对应的版本，照着做就装好了。
 
 ```text
 python "<skill>/scripts/studio.py" plugin add https://github.com/owoevan-dev/chuuni-titles@v1.0.0 --config <config.json> --output ~/.music-skill/with-titles.json
 ```
 
-装好之后，请先读一下它的源码 [plugin_entry.py](plugin_entry.py)，再启用。`--code` 表示让它以你的权限执行（每个插件都一样）：
+看过它的源码 [plugin_entry.py](plugin_entry.py) 之后，再启用。`--code` 表示让它以你的权限执行（每个插件都一样）：
 
 ```text
 python "<skill>/scripts/studio.py" plugin enable chuuni-titles --code --config ~/.music-skill/with-titles.json --output ~/.music-skill/titles-enabled.json
 ```
 
-之后改用 `~/.music-skill/titles-enabled.json`：把它告诉你的 agent，或者把 `MUSIC_SKILL_CONFIG` 设成它的完整路径。你原来的配置文件不会被改动。
+之后改用 `~/.music-skill/titles-enabled.json`：把它的路径告诉你的 agent（固定指示里写着旧的配置文件，就一起改掉），或者把 `MUSIC_SKILL_CONFIG` 设成它的完整路径。
 
-## 三种用法
+</details>
 
-**自动**：新曲子的曲名一定下来，就直接多起一个，不会问你。上面那句话就是让 agent 这么设置：它会把这件事记进你给它的固定指示（`CLAUDE.md` 或 `AGENTS.md`）。插件是你自己装的话，把这段贴进去：
+<a id="using"></a>
+
+<details>
+<summary><b>自动、先问、关掉</b></summary>
+
+**自动**：[快速开始](#快速开始)那句话就是让 agent 这么设置，它会把这件事记进你给它的固定指示（`CLAUDE.md` 或 `AGENTS.md`）。插件是你自己装的话，把这段贴进去：
 
 ```text
 用 music-skill 做的每一首新曲子，只要插件 chuuni-titles 已启用：曲名定下来后，不用问我，直接执行它的 title 命令，
-把曲名传给 --title，把我使用的语言的代码（例如 zh-CN）传给 --language。参考它的调调，自己用我的语言给曲子写第二个曲名。
+把曲名传给 --title，把曲名所用语言的代码（例如 zh-CN）传给 --language。参考它的调调，自己用同一种语言给曲子写第二个曲名。
 原来的曲名不变。在 compose.py 里，保存项目之前把第二个曲名写进 song.project['comment']，接在原有的 comment 后面，交付时
-两个曲名都告诉我。
+两个曲名都告诉我。我对某一首另有交代时，那一首以我的交代为准。
 ```
 
-**先问我**：每首曲子 agent 都会先问，你同意才起。固定指示里没有提到它的话，也是这样。要改成先问，就跟 agent 说：
+**先问我**：固定指示里没有提到它的话，agent 也会先问你。要改成先问，就跟 agent 说：
 
 > 给曲子起中二曲名之前先问我，把我的固定指示也改成这样。
 
@@ -84,33 +147,19 @@ python "<skill>/scripts/studio.py" plugin enable chuuni-titles --code --config ~
 python "<skill>/scripts/studio.py" plugin disable chuuni-titles --config ~/.music-skill/titles-enabled.json --output ~/.music-skill/titles-off.json
 ```
 
-它还装着，改回 `titles-enabled.json` 就又开了。
+</details>
 
-已经做好的曲子也可以起，跟 agent 说要一个中二曲名就好。想自己起，就执行[它做什么](#它做什么)里的命令来看例子和原则，再把起好的名字接在项目 `comment` 原有的内容后面。
+<details>
+<summary><b>局限</b></summary>
 
-## 当成范例来读
+- 曲名好不好笑，要看 agent 用的模型。不满意，就让它再写一个。
+- 它不会查曲名有没有人用过。这种名字很容易撞名，发布前先查一下。
+- 启用之后，它的程序以你的权限执行，没有沙箱隔离。
 
-| 文件 | 看什么 |
-| --- | --- |
-| [music-skill-plugin.json](music-skill-plugin.json) | 清单（manifest）：一条命令、它的选项、它在工作流程的哪个环节起作用、插件需要什么、每个安装文件的哈希 |
-| [plugin_entry.py](plugin_entry.py) | 读任务文件、只做一件事、不能做时用一句话说清楚该怎么改、留下 `result.json` |
-| [titles.json](titles.json) | 放在程序旁边的数据：五种语言的标题、例子和起名原则 |
-| [tests/test_titles.py](tests/test_titles.py) | 不用装 music-skill，就能按它的方式运行一份装好的插件副本 |
-| [.gitattributes](.gitattributes) | 在每个系统上都用 LF 换行，哈希在 Windows 上才会一致 |
+</details>
 
-接口说明在 music-skill 的指南里：[Plugins](https://github.com/owoevan-dev/music-skill/blob/main/skills/music-production/references/plugins.md)（英文）。改过之后，在你本地的代码仓库目录下执行（装好的那份没有测试）：
+例子和哪个作品撞名，或者哪里读起来不自然，欢迎开 [issue](https://github.com/owoevan-dev/chuuni-titles/issues)。
 
-```text
-python "<skill>/scripts/studio.py" plugin check . --write-files
-python -m unittest discover -s tests
-```
+## 许可
 
-第一行会把安装文件的哈希重新写进清单。改过的插件要换新的版本号。
-
-## 关于例子
-
-一共十八个，都是为这个插件写的。借的是这种文体的语气，没有刻意取自任何作品的名称、角色或招式；如果发现哪一个其实出自大家熟悉的作品，请开 issue，我会拿掉。这么短又这么浮夸的名字难免有人用过，有几个也刚好是别人的曲名、游戏名或武器名，所以发布之前，先查一下你要用的曲名。够不够浮夸看个人口味，这些是按作者的口味写的。
-
-## 许可证
-
-[MIT](LICENSE)
+[MIT](LICENSE)。logo 的文字取自 Noto Serif TC 的字形（SIL Open Font License）。

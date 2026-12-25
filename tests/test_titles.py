@@ -23,21 +23,20 @@ CODE_PAGES = {'en': ['ascii'], 'zh-TW': ['cp950', 'cp936'], 'zh-CN': ['cp936'], 
 # manifest does not name, and with UTF-8 for what it prints
 ENVIRONMENT = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'PYTHONSTARTUP', 'PYTHONHOME')}
 ENVIRONMENT |= {'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUNBUFFERED': '1', 'PYTHONIOENCODING': 'utf-8'}
+# the words or characters a title may have at most, and how each page's second rule says so
+MOST = {
+    'en': (5, 'five at most'),
+    'zh-TW': (8, '最多八個字'),
+    'zh-CN': (8, '最多八个字'),
+    'ja': (10, '長くても十文字まで'),
+    'ko': (4, '많아도 네 단어까지'),
+}
 
 
-def short(title, language):
-    """Whether a title is as short as the second rule asks, a reading in another tongue behind it not counted."""
+def length(title, language):
+    """How long a title is as its page counts, a reading in another tongue behind it left out."""
     title = re.sub(r'《.+》|（.+）|\(.+\)|~.+~', '', title)
-    if language in ('en', 'ko'):
-        return len(title.split()) <= {'en': 5, 'ko': 4}[language]
-    return len(title) <= 10
-
-
-def words(title, language):
-    """What a title is made of: an English one's words, another's pairs of neighbouring characters, little words left out."""
-    if language == 'en':
-        return set(re.findall(r'\w+', title.lower())) - {'a', 'and', 'of', 'the'}
-    return {title[i : i + 2] for i in range(len(title) - 1) if not set(title[i : i + 2]) & set('的與与のノと의와 ')}
+    return len(title.split() if language in ('en', 'ko') else re.findall('[\u3040-\u30ff\u4e00-\u9fff]', title))
 
 
 class Titles(unittest.TestCase):
@@ -177,67 +176,71 @@ class Titles(unittest.TestCase):
         for language, said in DATA['languages'].items():
             self.assertEqual(len(said['rules']), 6)
             self.assertIn("song.project['comment']", said['rules'][-1])  # where the second title goes
+            self.assertIn(MOST[language][1], said['rules'][1])
             lines = [said['heading'], said['example'], *said['rules']]
             for name, example in EXAMPLES.items():
                 thing, title = example[language]['thing'], example[language]['title']
                 with self.subTest(language=language, example=name):
                     self.assertFalse(set(thing + title) & set('[]〔〕'), 'something left to fill')
                     self.assertTrue(thing.strip() and title.strip())
-                    self.assertTrue(short(title, language), title)
+                    self.assertLessEqual(length(title, language), MOST[language][0], title)
                 lines += [thing, title]
             self.assertEqual(len(lines), len(set(lines)), 'a line twice')
             for page in CODE_PAGES[language]:
                 ''.join(lines).encode(page)  # each line shows whole there
-        for language, own, wish in (  # the title is in the user's language, not the examples', but for a wish of theirs
+        for (
+            language,
+            own,
+            wish,
+        ) in (  # the language of the piece's own title, not the examples' or the user's, but for a wish of theirs
             (
                 'en',
-                "in the language the user speaks with you, whatever language these examples and the piece's own title are in",
+                "in the language of the piece's own title, whatever language these examples are in or the user speaks with you",
                 'Where they have asked for a word, a style or another language, follow that first',
             ),
             (
                 'zh-TW',
-                '用使用者跟你說話的語言來寫，不管這些例子和曲子原本的曲名是哪種語言',
+                '曲子原本的曲名是什麼語言，就用什麼語言來寫，不管這些例子是哪種語言，也不管使用者跟你說的是哪種語言',
                 '使用者說過想要什麼字眼、風格或別的語言，就以使用者說的為準',
             ),
             (
                 'zh-CN',
-                '用户用什么语言跟你说话，就用什么语言来写，不管这些例子和曲子原来的曲名是哪种语言',
+                '曲子原来的曲名是什么语言，就用什么语言来写，不管这些例子是哪种语言，也不管用户跟你说的是哪种语言',
                 '用户说过想要什么字眼、风格或别的语言，就以用户说的为准',
             ),
             (
                 'ja',
-                '例や曲の本来の題名がどの言語でも、ユーザーがあなたと話している言語で書く',
+                '曲の本来の題名と同じ言語で書く。例がどの言語でも、ユーザーがあなたと何語で話していても変わらない',
                 '言葉や作風、別の言語の指定があれば、それを優先する',
             ),
             (
                 'ko',
-                '예시나 곡의 원래 제목이 어느 언어이든, 사용자가 당신과 이야기하는 언어로 쓴다',
+                '곡의 원래 제목과 같은 언어로 쓴다. 예시가 어느 언어이든, 사용자가 당신과 어느 언어로 이야기하든 마찬가지다',
                 '사용자가 특정 표현이나 분위기, 언어를 요청했다면 그 요청을 우선한다',
             ),
         ):
             self.assertIn(own, DATA['languages'][language]['rules'][4])
             self.assertIn(wish, DATA['languages'][language]['rules'][4])
         # unsaid, those who write in Chinese fall into the grand manner it has of its own
-        for language, tone in (('zh-TW', '日系的中二'), ('zh-CN', '日系中二')):
+        for language in ('zh-TW', 'zh-CN'):
             chinese = DATA['languages'][language]
             for line, register in (
                 (chinese['heading'], '日系中二'),
                 (chinese['rules'][1], '不是句子'),
-                (chinese['rules'][2], tone),
+                (chinese['rules'][2], '日系中二'),
             ):
                 self.assertIn(register, line)
 
     def test_each_readme_shows_what_the_program_prints(self):
         for language, name in READMES.items():
             readme = (ROOT / name).read_text(encoding='utf-8')
-            table = [row.strip('| ').split(' | ') for row in readme.splitlines() if row.startswith('| ')]
-            for piece, second in table[2:5]:  # below the heading and its rule
-                with self.subTest(readme=name, piece=piece):
-                    self.assertTrue(short(second, language), second)
-                    of_examples = set().union(*(words(e[language]['title'], language) for e in EXAMPLES.values()))
-                    self.assertFalse(words(second, language) & of_examples, 'a word of an example in it')
+            rows = readme.split('\n|---|---|\n')[1].split('\n\n')[0].splitlines()  # of its first table
+            has = {f'| {e[language]["thing"]} | {e[language]["title"]} |' for e in EXAMPLES.values()}
             with self.subTest(readme=name):
-                command, shown = (block.split('```')[0] for block in readme.split('```text\n')[1:3])
+                self.assertEqual((len(rows), len(set(rows) & has)), (6, 6))  # six of the examples, word for word
+                blocks = [block.split('```')[0] for block in readme.split('```text\n')[1:]]
+                (at,) = (i for i, block in enumerate(blocks) if ' run chuuni-titles title ' in block)
+                command, shown = blocks[at : at + 2]
                 said = re.findall(r'(--title|--language) ("[^"]+"|\S+)', command)
                 text = self.run_title(*(word.strip('"') for option in said for word in option))[2]
                 self.assertEqual(shown, ''.join(text.splitlines(keepends=True)[:7]))
@@ -247,7 +250,9 @@ class Titles(unittest.TestCase):
             with self.subTest(readme=name):
                 readme = (ROOT / name).read_text(encoding='utf-8')
                 for other in READMES.values():
-                    self.assertEqual(f']({other})' in readme.splitlines()[2], other != name)
+                    self.assertEqual(f'<a href="{other}">' in readme, other != name)
+                for pair in re.findall(r'(?:src|srcset|href)="([^":]+)"|\]\(([^):#]+)\)', readme):
+                    self.assertTrue((ROOT / ''.join(pair)).is_file(), pair)  # its pictures and the files it links
                 blocks = [block.split('```')[0] for block in readme.split('```text\n')[1:]]
                 # automatic: the lines for the user's standing instructions, which hold while the plugin is enabled
                 (lines,) = (block for block in blocks if "song.project['comment']" in block)
@@ -260,7 +265,12 @@ class Titles(unittest.TestCase):
                     'python "<skill>/scripts/studio.py" plugin disable chuuni-titles'
                     ' --config ~/.music-skill/titles-enabled.json --output ~/.music-skill/titles-off.json\n',
                 )
-                self.assertEqual(sum(line.startswith('> ') for line in readme.splitlines()), 2)
+                asked = readme[readme.index(lines) : readme.index(off)].splitlines()
+                self.assertEqual(sum(line.startswith('> ') for line in asked), 1)
+                quoted = [line for line in readme.splitlines() if line.strip().startswith('> ')]
+                self.assertEqual(
+                    sum(' https://github.com/owoevan-dev/chuuni-titles ' in line for line in quoted), 1
+                )  # to install it
 
     def test_the_manifest_fits_the_files_and_the_program(self):
         for name, sha256 in MANIFEST['files'].items():
@@ -270,7 +280,7 @@ class Titles(unittest.TestCase):
         self.assertIn('LICENSE', MANIFEST['files'])  # MIT asks that every copy carries it
         self.assertEqual(TITLE['step'], 'words')  # a step of the skill's workflow: the agent offers the command there
         asked = next(a['help'] for a in TITLE['args'] if a['name'] == '--language')  # which the agent alone knows
-        self.assertIn('the language the user speaks with you', asked)
+        self.assertIn("the language of the piece's own title, or another the user asked for", asked)
         self.assertIn('write the second title in it', asked)
         self.assertFalse(TITLE.get('reads_project') or TITLE.get('reads_render'))  # the jobs above give it neither
         self.assertEqual(

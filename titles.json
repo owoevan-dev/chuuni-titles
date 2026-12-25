@@ -4,11 +4,11 @@
       "heading": "Write a second title for \"{title}\" in this chuuni tone (examples, draw {draw} of {draws})",
       "example": "{thing}: {title}",
       "rules": [
-        "Borrow only the tone. Start from a detail that only this piece has. Reuse neither an example's distinctive words nor its structure.",
-        "Keep it short, like the name of a song: five words at most. It may be a summons, but not a sentence that explains.",
-        "The grander the better, and in dead earnest: raise what is in the piece to myth, with no wink and no explanation.",
-        "Let every grand word grow out of this piece: its story, a scene or one of its twelve words. Borrow no title, character, move or line from an existing work, and name no real person, group, brand, religion (its gods, figures and scriptures included), disaster or illness.",
-        "Write it in the language the user speaks with you, whatever language these examples and the piece's own title are in. Where they have asked for a word, a style or another language, follow that first.",
+        "Borrow only the tone. Pick one thing from this piece and give it an earth-shaking name. Neither copy an example nor swap a word in one.",
+        "Keep it short, like the name of a song: two to four words are best, five at most. One picture is enough; leave every other detail out. It may be a summons, but not a sentence that explains.",
+        "The grander the better, and in dead earnest: raise that thing to myth, with no wink and no explanation. It should sound like Japanese chuuni, like the name of a finishing move, a forbidden art, a seal, an awakening, a demon king's arrival or a movement of a symphony, and not like high fantasy, science fiction or a line of verse.",
+        "On its own it sounds magnificent and does not give away what it is; beside the piece's own title, you see what it was all along. Borrow no title, character, move or line from an existing work, and name no real person, group, brand, religion (its gods, figures and scriptures included), disaster or illness.",
+        "Write it in the language of the piece's own title, whatever language these examples are in or the user speaks with you. Where they have asked for a word, a style or another language, follow that first.",
         "The piece's own title stays as it is. This one goes into the project's top-level comment, after what is there (in compose.py, song.project['comment'] before the save)."
       ]
     },
@@ -16,11 +16,11 @@
       "heading": "參考這種調調，替「{title}」另取一個日系中二曲名（例子第 {draw} 組，共 {draws} 組）",
       "example": "{thing}：{title}",
       "rules": [
-        "只學調調。先從這首曲子裡挑一個它獨有的細節，再從那裡寫起；別沿用例子的招牌字眼，也別沿用它的句型。",
-        "短，像動畫主題曲的曲名：十個字以內，外文別名不算。它是一個名字，不是句子、對句或詩句；可以是一聲呼喚。",
-        "越浮誇越好，而且一本正經：把曲子裡的東西升格成神話，不吐槽，不解釋。口氣是日系的中二，不是武俠或仙俠。",
-        "浮誇的字眼要從這首曲子裡找：它的故事、它的場景，或十二個詞裡的一個。別借現有作品的名稱、角色、招式或台詞，也別寫真實的人、團體、品牌、宗教（連同它的神、人物和經典）、災難或疾病。",
-        "用使用者跟你說話的語言來寫，不管這些例子和曲子原本的曲名是哪種語言。使用者說過想要什麼字眼、風格或別的語言，就以使用者說的為準。",
+        "只學調調。從這首曲子裡挑一樣東西，替它取一個驚天動地的名字；別照抄例子，也別只換掉例子裡的一個詞。",
+        "短，像動畫主題曲的曲名：四到七個字最好，最多八個字，外文不算。一個名字只寫一個畫面，別的細節都不要；不是句子、對句或詩句，可以是一聲呼喚。",
+        "越浮誇越好，而且一本正經：把那樣東西升格成神話，不吐槽，不解釋。要有日系中二的口吻，像必殺技、禁術、封印、覺醒、魔王降臨、樂章的名字；不是武俠或仙俠，不是科幻，也不是文藝的詩句。",
+        "單看要夠帥，又看不出原本是什麼；和原本的曲名擺在一起，才知道是在說它。別借現有作品的名稱、角色、招式或台詞，也別寫真實的人、團體、品牌、宗教（連同它的神、人物和經典）、災難或疾病。",
+        "曲子原本的曲名是什麼語言，就用什麼語言來寫，不管這些例子是哪種語言，也不管使用者跟你說的是哪種語言。使用者說過想要什麼字眼、風格或別的語言，就以使用者說的為準。",
         "曲子原本的曲名不變。把新曲名寫進專案最上層的 comment，接在原有的內容後面（在 compose.py 裡，存檔前寫進 song.project['comment']）。"
       ]
     },
@@ -28,11 +28,11 @@
       "heading": "参考这种调调，给“{title}”另起一个日系中二曲名（例子第 {draw} 组，共 {draws} 组）",
       "example": "{thing}：{title}",
       "rules": [
-        "只学调调。先从这首曲子里挑一个它独有的细节，再从那里写起；别沿用例子的招牌字眼，也别沿用它的句型。",
-        "短，像动画主题曲的曲名：十个字以内，外文别名不算。它是一个名字，不是句子、对联或诗句；可以是一声呼唤。",
-        "越浮夸越好，而且一本正经：把曲子里的东西升格成神话，不吐槽，不解释。要有日系中二的味道，别写成武侠或仙侠风。",
-        "浮夸的字眼要从这首曲子里找：它的故事、它的场景，或十二个词里的一个。别借用现有作品的名称、角色、招式或台词，也别写真实的人、团体、品牌、宗教（连同它的神、人物和经典）、灾难或疾病。",
-        "用户用什么语言跟你说话，就用什么语言来写，不管这些例子和曲子原来的曲名是哪种语言。用户说过想要什么字眼、风格或别的语言，就以用户说的为准。",
+        "只学调调。从这首曲子里挑一样东西，给它起一个惊天动地的名字；别照抄例子，也别只换掉例子里的一个词。",
+        "短，像动画主题曲的曲名：四到七个字最好，最多八个字，外文不算。一个名字只写一个画面，别的细节都不要；不是句子、对联或诗句，可以是一声呼唤。",
+        "越浮夸越好，而且一本正经：把那样东西升格成神话，不吐槽，不解释。要有日系中二的味道，像必杀技、禁术、封印、觉醒、魔王降临、乐章的名字；别写成武侠、仙侠或科幻，也别写成文艺的诗句。",
+        "单看要够帅，又看不出原来是什么；和原来的曲名摆在一起，才知道说的是它。别借用现有作品的名称、角色、招式或台词，也别写真实的人、团体、品牌、宗教（连同它的神、人物和经典）、灾难或疾病。",
+        "曲子原来的曲名是什么语言，就用什么语言来写，不管这些例子是哪种语言，也不管用户跟你说的是哪种语言。用户说过想要什么字眼、风格或别的语言，就以用户说的为准。",
         "曲子原来的曲名不变。把新曲名写进项目顶层的 comment 字段，接在原有内容后面（在 compose.py 里，保存前写进 song.project['comment']）。"
       ]
     },
@@ -40,11 +40,11 @@
       "heading": "「{title}」に、この調子で中二な題名をもうひとつ（作例 {draw}/{draws}）",
       "example": "{thing}：{title}",
       "rules": [
-        "まねるのは調子だけ。まず、この曲ならではのものを一つ選び、そこから考える。例の特徴的な言葉も、その型も借りない。",
-        "曲の題名らしく、短く。読みを除いて十文字以内。短い呼びかけはよいが、文章にはしない。",
-        "大げさなほどよい。ただし大まじめに。曲の中のものを神話に格上げし、照れも種明かしもなし。",
-        "大げさな言葉は、その曲から生まれたものにする。物語、場面、十二の言葉のどれか。既存の作品の題名、登場人物、技の名、台詞は借りず、実在の人物、団体、ブランド、宗教（その神々、人物、経典も）、災害、病気も使わない。",
-        "例や曲の本来の題名がどの言語でも、ユーザーがあなたと話している言語で書く。言葉や作風、別の言語の指定があれば、それを優先する。",
+        "まねるのは雰囲気だけ。この曲に出てくるものを一つだけ選び、それに天地を揺るがす名を付ける。例をそのまま使わず、例の一語を入れ替えるだけで済ませることもしない。",
+        "曲の題名らしく、短く。四文字から八文字くらいがちょうどよく、長くても十文字まで（読みは数えない）。描くのは一つの情景だけにして、ほかの細かなことは入れない。短い呼びかけはよいが、文章にはしない。",
+        "大げさなほどよい。ただし大まじめに。選んだものを神話に格上げし、照れも種明かしもなし。必殺技、禁術、封印、覚醒、魔王降臨、楽章の名のような、中二病の響きにする。時代劇やSF、詩の一節のような調子にはしない。",
+        "題名だけを見れば、ただ格好よく、元が何なのかはわからない。曲の本来の題名と並べてはじめて、それとわかる。既存の作品の題名、登場人物、技の名、台詞は借りず、実在の人物、団体、ブランド、宗教（その神々、人物、経典も）、災害、病気も使わない。",
+        "曲の本来の題名と同じ言語で書く。例がどの言語でも、ユーザーがあなたと何語で話していても変わらない。言葉や作風、別の言語の指定があれば、それを優先する。",
         "曲の本来の題名は変えない。こちらはプロジェクト最上位の comment に、すでにある内容の後に続けて書く（compose.py では、保存の前に song.project['comment']）。"
       ]
     },
@@ -52,11 +52,11 @@
       "heading": "\"{title}\"에 일본 애니풍 중2병 제목을 하나 더, 이런 분위기로 (예시 {draw}/{draws})",
       "example": "{thing}: {title}",
       "rules": [
-        "빌리는 것은 분위기뿐이다. 이 곡에만 있는 디테일을 하나 골라 거기서 시작한다. 예시의 특징적인 말도, 그 문형도 쓰지 않는다.",
-        "노래 제목처럼 짧게. 네 단어 이내이고, 뒤에 붙이는 한자나 외국어 별칭은 세지 않는다. 짧게 외치는 말은 괜찮지만 설명하는 문장은 안 된다.",
-        "거창할수록 좋다. 단, 더없이 진지하게. 곡 속의 것을 신화로 끌어올리고, 웃음기도 해설도 넣지 않는다.",
-        "거창한 말은 이 곡에서 나온 것이어야 한다. 이야기, 장면, 열두 단어 가운데 하나. 기존 작품의 제목, 등장인물, 기술 이름, 대사를 빌리지 않고, 실존하는 인물, 단체, 브랜드, 종교(그 신과 인물, 경전도), 재해, 질병도 쓰지 않는다.",
-        "예시나 곡의 원래 제목이 어느 언어이든, 사용자가 당신과 이야기하는 언어로 쓴다. 사용자가 특정 표현이나 분위기, 언어를 요청했다면 그 요청을 우선한다.",
+        "빌리는 것은 분위기뿐이다. 이 곡에서 하나만 골라, 천지를 뒤흔들 이름을 붙인다. 예시를 그대로 쓰지 않고, 예시에서 단어 하나만 바꿔 쓰지도 않는다.",
+        "노래 제목처럼 짧게. 두세 단어가 가장 좋고 많아도 네 단어까지이며, 뒤에 붙이는 한자나 외국어 별칭은 세지 않는다. 한 장면만 담고 다른 디테일은 모두 뺀다. 짧게 외치는 말은 괜찮지만 설명하는 문장은 안 된다.",
+        "거창할수록 좋다. 단, 더없이 진지하게. 고른 대상을 신화의 반열에 올리고, 웃음기도 해설도 넣지 않는다. 필살기, 금술, 봉인, 각성, 마왕 강림, 교향곡 악장의 이름처럼 들리는 일본 애니풍 중2병 말투로 쓴다. 무협이나 SF 말투로 쓰거나 시구처럼 쓰지 않는다.",
+        "제목만 보면 그저 멋있을 뿐, 원래 무엇인지는 알 수 없다. 곡의 원래 제목과 나란히 놓아야 비로소 드러난다. 기존 작품의 제목, 등장인물, 기술 이름, 대사를 빌리지 않고, 실존하는 인물, 단체, 브랜드, 종교(그 종교의 신과 인물, 경전 포함), 재해, 질병도 쓰지 않는다.",
+        "곡의 원래 제목과 같은 언어로 쓴다. 예시가 어느 언어이든, 사용자가 당신과 어느 언어로 이야기하든 마찬가지다. 사용자가 특정 표현이나 분위기, 언어를 요청했다면 그 요청을 우선한다.",
         "곡의 원래 제목은 바꾸지 않는다. 이 제목은 프로젝트 최상위의 comment에, 이미 있는 내용 뒤에 이어서 쓴다(compose.py에서는 저장하기 전의 song.project['comment'])."
       ]
     }

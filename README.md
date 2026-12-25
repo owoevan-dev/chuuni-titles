@@ -1,22 +1,69 @@
-# chuuni-titles
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
+    <img src="assets/brand/logo.svg" alt="chuuni-titles" width="440">
+  </picture>
+</p>
 
-[繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a>
+</p>
 
-A [music-skill](https://github.com/owoevan-dev/music-skill) plugin that gives every new piece a second title beside its own: as short as a song's name, and as wildly dramatic as Japanese *chuuni* gets.
+<p align="center">
+  <a href="https://github.com/owoevan-dev/chuuni-titles/actions/workflows/tests.yml"><img src="https://github.com/owoevan-dev/chuuni-titles/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111111" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-111111" alt="Python 3.10 or newer">
+  <a href="https://github.com/owoevan-dev/music-skill"><img src="https://img.shields.io/badge/music--skill-0.18%2B-111111" alt="music-skill 0.18 or newer"></a>
+</p>
 
-| The piece | Its second title |
-| --- | --- |
-| The Shop After the Rain | Sleepless Citadel, Inverted |
-| The Cat's Afternoon Nap | Armistice of the Amber Tyrant |
-| Laundry Day | Triumph of a Thousand Banners |
+<p align="center"><strong>This is a demonstration project: one small, complete music-skill plugin to copy from.</strong></p>
 
-*Chuuni* is short for the Japanese *chūnibyō*, "eighth-grader syndrome". Picture a kid who swears that a secret power lies sealed within, and turn everyday things into myth with that same straight face. In a puddle, a shop becomes a sleepless citadel hanging upside down. A cat's nap is a truce signed by the amber-eyed tyrant. From the washing line, a thousand banners fly in triumph.
+What it does is simple. Every new piece made with [music-skill](https://github.com/owoevan-dev/music-skill) gets a second title beside its own, as short as a song's name and as wildly dramatic as Japanese *chuuni* gets. The piece keeps its own title, and not one note changes.
 
-It is a joke, and silly on purpose. It is also a whole music-skill plugin that runs code, its program under a hundred lines of Python, to read when you want to write your own.
+*Chuuni* is short for the Japanese *chūnibyō*, "eighth-grader syndrome": picture a kid who swears that a secret power lies sealed within.
 
-## What it does
+| A piece about | Its chuuni title |
+|---|---|
+| black coffee | Jet-Black Awakening |
+| the office air conditioner | Empress of the Permafrost |
+| a microwave oven | Forbidden Sixty Seconds |
+| the last train | Steel Beast of the End |
+| the pudding at the back of the fridge | Awaken, Golden Fiend |
+| a lift that stops at the seventeenth floor | The Seventeenth Gate |
 
-Its one command shows the tone: six examples, drawn for the title of a piece, and six rules for writing such a title. It makes none itself, and there is no pattern to fill in: your agent (or you) reads it and writes one for that piece alone.
+These are six of the eighteen examples that come with the plugin. They only set the tone: your agent makes up a new title for each piece.
+
+## What it can do
+
+- **Follows the title's language**: the chuuni title is in the language of the piece's own title. The examples come in English, Traditional Chinese, Simplified Chinese, Japanese and Korean; any other language gets the English ones.
+- **Puts your wishes first**: tell your agent if you want a certain word, style or language in it.
+- **Automatic, ask first or off**: a chuuni title for every new piece, only for those you say yes to, or for none. [Tell your agent](#using) which.
+- **Stays on your computer**: it uses no network and no other package, and it never changes a project. Your agent writes the chuuni title into the project's `comment`.
+
+## Quick start
+
+1. Install [music-skill](https://github.com/owoevan-dev/music-skill) 0.18.0 or newer.
+2. Tell your agent:
+
+   > Install the music-skill plugin https://github.com/owoevan-dev/chuuni-titles at v1.0.0 and enable its code. From now on, use it to give every new piece a second title without asking me, and note that in my standing instructions so that it holds in later conversations too.
+
+3. Ask for a piece as usual. When it delivers, your agent tells you both titles.
+
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
+    <img src="docs/images/flow.svg" alt="Title, Draw, Write, Keep" width="830">
+  </picture>
+</p>
+
+<details>
+<summary><b>The command and what it prints</b></summary>
 
 ```text
 python "<skill>/scripts/studio.py" run chuuni-titles title --title "The Shop After the Rain" --config ~/.music-skill/titles-enabled.json
@@ -32,50 +79,68 @@ Write a second title for "The Shop After the Rain" in this chuuni tone (examples
   a washing machine: White Vortex ~Weisser Mahlstrom~
 ```
 
-The six rules follow. All of it is kept in `titles.txt`, in the folder the run makes.
+Six rules follow. A title always gets the same six examples; `--draw 2` and `--draw 3` give the other twelve. `--language` says which language the title is in; without it, the title's letters decide.
 
-- **The piece keeps its own title.** Whoever writes the second one adds it to the project's `comment`, which nothing plays, so the music does not change. The plugin itself changes no project.
-- **In your language, whichever it is.** The second title is written in the language you speak with your agent, whatever language the piece's own title is in. Your agent tells the command which (`--language ko`).
-- **Your wishes go first.** Tell your agent if you want a certain word, style or language in it.
-- A title always gets the same six examples. `--draw 2` and `--draw 3` give the other twelve.
-- The examples come in English, Traditional Chinese, Simplified Chinese, Japanese and Korean, whichever your agent names. For any other language they are in English: they are there for the tone, and that carries over. If no language is named, the title's letters decide: Japanese for a title with kana in it, Korean for one with Hangul, Traditional Chinese for one with Chinese characters and neither of those, English for the rest.
-- It uses no network and no other package, and writes only into the folder of its run.
+</details>
 
-## Install it
+## Make your own
 
-It needs music-skill 0.18.0 or newer (0.17 refuses it with an error about `provides.commands.title`). Tell your agent:
+To write a plugin that runs code, start from these files. The program is under a hundred lines of Python.
 
-> Install the music-skill plugin https://github.com/owoevan-dev/chuuni-titles at v1.0.0 and enable its code. From now on, give every new piece a second title with it without asking me, and note that in my standing instructions so that it holds in later conversations too.
+| File | What is in it |
+|---|---|
+| [music-skill-plugin.json](music-skill-plugin.json) | The manifest: the command and its options, the step of the workflow it helps, the hash of each installed file |
+| [plugin_entry.py](plugin_entry.py) | The program: it reads the job, does one thing and leaves its result; when it can't, it says in one sentence what to do |
+| [titles.json](titles.json) | The data: examples and rules in five languages. Replace them, and the titles take on another tone |
+| [tests/test_titles.py](tests/test_titles.py) | The tests, which run without music-skill |
+| [plugins.md](https://github.com/owoevan-dev/music-skill/blob/main/skills/music-production/references/plugins.md) | music-skill's guide to plugins |
 
-That is all: from then on your agent gives every new piece one without being asked. To be asked first, or to turn it off, see the [three ways to use it](#three-ways-to-use-it).
+After a change, write the hashes again and run the tests, in the plugin's folder (`<skill>` is the folder the music-production skill is installed in; see [Install by hand](#install)):
 
-Or do it yourself. `<skill>` is the folder music-skill's skill is installed in, such as `$HOME/.claude/skills/music-production` (PowerShell and bash both know `$HOME`), and `<config.json>` the configuration its setup wrote, such as `~/.music-skill/local-config.json`. The next line installs nothing yet. It shows what the plugin is and which files would be installed, and ends with the way to install exactly that commit: usually one more line, which you then run.
+```text
+python "<skill>/scripts/studio.py" plugin check . --write-files
+python -m unittest discover -s tests
+```
+
+## More
+
+<a id="install"></a>
+
+<details>
+<summary><b>Install by hand</b></summary>
+
+`<skill>` is the folder the music-production skill is installed in, such as `$HOME/.claude/skills/music-production`, and `<config.json>` the configuration its setup wrote, such as `~/.music-skill/local-config.json`. The next line installs nothing yet: it shows what the plugin is and which files would be installed, and ends with instructions for installing exactly that commit. Follow them.
 
 ```text
 python "<skill>/scripts/studio.py" plugin add https://github.com/owoevan-dev/chuuni-titles@v1.0.0 --config <config.json> --output ~/.music-skill/with-titles.json
 ```
 
-Once it is installed, read its program, [plugin_entry.py](plugin_entry.py), and then enable it. `--code` lets it run with your rights, as any plugin's would:
+Read its program, [plugin_entry.py](plugin_entry.py), and then enable it. `--code` lets it run with your rights, as with any plugin:
 
 ```text
 python "<skill>/scripts/studio.py" plugin enable chuuni-titles --code --config ~/.music-skill/with-titles.json --output ~/.music-skill/titles-enabled.json
 ```
 
-From then on use `~/.music-skill/titles-enabled.json`: name it to your agent, or set `MUSIC_SKILL_CONFIG` to its absolute path. The configuration you started from is not changed.
+From then on use `~/.music-skill/titles-enabled.json`: give your agent its path (and update your standing instructions if they name the old one), or set `MUSIC_SKILL_CONFIG` to its absolute path.
 
-## Three ways to use it
+</details>
 
-**Automatic.** Every new piece gets its second title once its own is settled, with no question. This is what the sentence above asks for: your agent notes it in your standing instructions (`CLAUDE.md` or `AGENTS.md`). If you set the plugin up yourself, copy this into them:
+<a id="using"></a>
+
+<details>
+<summary><b>Automatic, ask first, off</b></summary>
+
+**Automatic.** This is what the sentence under [Quick start](#quick-start) asks for: your agent notes it in your standing instructions (`CLAUDE.md` or `AGENTS.md`). If you set the plugin up yourself, copy this into them:
 
 ```text
 For every new piece made with music-skill, as long as the plugin chuuni-titles is enabled: once the title is settled, run
-its command title without asking me, with that title as --title and the code of the language I speak as --language. Then
-write the piece a second title in my language, in the tone it shows. The piece keeps its own title. Put the second one
-into song.project['comment'] in compose.py, before the save and after any comment that is there, and tell me both when you
-deliver.
+its command title without asking me, with that title as --title and the code of the language it is in as --language. Then
+write the piece a second title in the same language, in the tone it shows. The piece keeps its own title. Put the second
+one into song.project['comment'] in compose.py, before the save and after any comment that is there, and tell me both when
+you deliver. Whatever I say about a single piece overrides this.
 ```
 
-**Asked first.** Your agent offers it for each piece and goes on only if you say yes. This is also how it works when your standing instructions say nothing of it. To switch to it, tell your agent:
+**Ask first.** Your agent also asks when your standing instructions say nothing of it. To switch to it, tell your agent:
 
 > Ask me before you give a piece a chuuni title, and change the note in my standing instructions to say so.
 
@@ -85,33 +150,19 @@ deliver.
 python "<skill>/scripts/studio.py" plugin disable chuuni-titles --config ~/.music-skill/titles-enabled.json --output ~/.music-skill/titles-off.json
 ```
 
-It stays installed: go back to `titles-enabled.json` and it is on again.
+</details>
 
-A piece you already have can get one too: ask for a chuuni title. To write it yourself, run the command under [What it does](#what-it-does) for the examples and the rules, and add your title after what is in the project's `comment`.
+<details>
+<summary><b>Limits</b></summary>
 
-## Read it as an example
+- Whether a title is funny is up to the model your agent runs on. If you don't like one, ask for another.
+- It does not look up whether somebody has used a title. Names like these are often taken, so look yours up before you publish a piece under it.
+- Once enabled, its program runs with your rights and in no sandbox.
 
-| File | What it shows |
-| --- | --- |
-| [music-skill-plugin.json](music-skill-plugin.json) | the manifest: a command, its options, the step of the workflow it helps, what the plugin needs, the hash of each installed file |
-| [plugin_entry.py](plugin_entry.py) | reading the job, doing one thing, refusing in a sentence the user can act on, leaving `result.json` |
-| [titles.json](titles.json) | data beside the code: the headings, examples and rules, in five languages |
-| [tests/test_titles.py](tests/test_titles.py) | an installed copy run as music-skill runs it, without music-skill |
-| [.gitattributes](.gitattributes) | LF line endings on every system, so that the hashes hold on Windows too |
+</details>
 
-music-skill's guide describes the interface: [Plugins](https://github.com/owoevan-dev/music-skill/blob/main/skills/music-production/references/plugins.md). After a change, in the folder of your copy of this repository (the installed one has no tests):
-
-```text
-python "<skill>/scripts/studio.py" plugin check . --write-files
-python -m unittest discover -s tests
-```
-
-The first writes the hashes of the installed files into the manifest again. A changed plugin gets a new version.
-
-## The examples
-
-There are eighteen, written for this plugin. They borrow the tone of the genre, and none was taken on purpose from a work's title, characters or moves; if one turns out to belong to a work people know, open an issue and it goes. Names this short and this grand do get used more than once, though: a few of these are also the name of a track, a game or a weapon somewhere, so look yours up before you publish a piece under it. How grand is grand enough is a matter of taste, here the author's.
+If an example turns out to belong to a work, or a line reads oddly, open an [issue](https://github.com/owoevan-dev/chuuni-titles/issues).
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The logo's lettering is drawn from Noto Serif TC (SIL Open Font License).

@@ -3,7 +3,7 @@
 A whole plugin of music-skill that runs code, short enough to read in one sitting.  music-skill starts it as
 `python -B plugin_entry.py <job.json>` (references/plugins.md, "Plugins that run code"): it reads its options from the
 job, writes what it has to give into the job's output folder, and leaves result.json there.  It changes no project and
-makes no title: whoever ran it writes one for that piece, in the tone of the examples and the user's own language.
+makes no title: whoever ran it writes one for that piece, in the tone of the examples and the language of its own title.
 """
 
 import hashlib
@@ -21,7 +21,7 @@ class Refused(Exception):
 
 
 def page_language(said, title, pages):
-    """The language of the page to show.  Where the user's is said: that one, or en if no page is in it; of the two
+    """The language of the page to show.  Where one is said: that one, or en if no page is in it; of the two
     Chinese ones zh-CN where the code says so, else zh-TW.  Else by the title's letters: ja with a kana letter in it, ko
     with a Korean one, zh-TW with a Chinese character, en for any other.  (Unicode names the marks that stand among the
     kana, the middle dot and the long mark, apart from the letters: a Chinese title may hold them.)"""

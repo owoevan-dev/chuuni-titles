@@ -26,7 +26,7 @@
           {
             "name": "--language",
             "type": "text",
-            "help": "the language the user speaks with you, as a code (such as en, zh-TW, zh-CN, ja or ko): write the second title in it. The examples are in it too where it is one of these five, in English for any other; without it, the title's letters choose"
+            "help": "the language of the piece's own title, or another the user asked for, as a code (such as en, zh-TW, zh-CN, ja or ko): write the second title in it. The examples are in it too where it is one of these five, in English for any other; without it, the title's letters choose"
           },
           {
             "name": "--draw",
@@ -38,8 +38,8 @@
     }
   },
   "files": {
-    "plugin_entry.py": "528c03e64042f346ed958b30c93d54807678277c0cf91ca7febb274fe739cddb",
-    "titles.json": "d6648949bbfdef8a8ece9bb6f11b384a707456fef0082119d44fe04deaa2a1f7",
+    "plugin_entry.py": "24177bf4c8adb157f7358d2dac31094684f569af7319d02ea9544c1b20aaa2ce",
+    "titles.json": "cf30093fb768a0eca41b38cbb0ac2565fdaf54495c21d7861a508be47553858d",
     "LICENSE": "f854f000d34b6203f588ae8f49146fc40e059e4126c24dd8eb9a5beb8f778ae1"
   }
 }

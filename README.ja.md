@@ -1,22 +1,67 @@
-# chuuni-titles
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
+    <img src="assets/brand/logo.svg" alt="chuuni-titles" width="440">
+  </picture>
+</p>
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <strong>日本語</strong> ·
+  <a href="README.ko.md">한국어</a>
+</p>
 
-[music-skill](https://github.com/owoevan-dev/music-skill) のプラグインです。新しく作る曲ごとに、本来の題名とは別に、中二病全開の題名をもうひとつ付けます。歌の名前のように短く、とことん大げさに。
+<p align="center">
+  <a href="https://github.com/owoevan-dev/chuuni-titles/actions/workflows/tests.yml"><img src="https://github.com/owoevan-dev/chuuni-titles/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111111" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-111111" alt="Python 3.10 or newer">
+  <a href="https://github.com/owoevan-dev/music-skill"><img src="https://img.shields.io/badge/music--skill-0.18%2B-111111" alt="music-skill 0.18 or newer"></a>
+</p>
 
-| 曲 | ふたつ目の題名 |
-| --- | --- |
-| 雨上がりのコンビニ | 逆しまの不夜城 |
-| 猫の昼寝 | 琥珀の休戦協定 |
-| 洗濯日和 | 白妙の凱旋 |
+<p align="center"><strong>これはデモ用のプロジェクトです。そのまま手本にできる、小さくて完結した music-skill プラグインです。</strong></p>
 
-何でも大まじめに神話に仕立てるのが、ここでいう中二病です。水たまりに映るコンビニは、逆しまの不夜城。猫の昼寝は、琥珀の瞳の暴君が結ぶ休戦協定。風にはためく洗濯物は、凱旋を告げる白妙の軍旗です。
+することは単純です。[music-skill](https://github.com/owoevan-dev/music-skill/blob/main/README.ja.md) で新しく作る曲ごとに、本来の題名とは別に、中二病全開の題名をもうひとつ付けます。曲の題名らしく短く、とことん大げさに。本来の題名も音楽も変わりません。
 
-わざとふざけて作った、ジョークのプラグインです。同時に、コードを実行する music-skill プラグインの、完全な実装例でもあります。プログラムは Python で百行足らずなので、自分で書くときに読んでみてください。
+| 曲の題材 | 中二な題名 |
+|---|---|
+| ブラックコーヒー | 漆黒の覚醒 |
+| 会議室の冷房 | 永久凍土の女帝 |
+| 電子レンジ | 禁断の六十秒 |
+| 終電 | 終焉ノ鋼獣 |
+| 冷蔵庫の奥のプリン | 目覚めよ、黄金の魔神 |
+| 十七階に着いたエレベーター | 第十七の門 |
 
-## 何をするか
+プラグインに入っている十八の例のうちの六つです。どれも雰囲気を伝えるための例で、あなたの曲の題名は、エージェントがその曲のために新しく考えます。
 
-コマンドはひとつ。曲の題名をもとに例を六つ選び、そのあとに書き方の決まりを六つ示します。題名を自動で作る機能も、穴埋めの型もありません。この調子をつかんだら、エージェント（またはあなた）がその曲だけの題名を考えます。
+## できること
+
+- **題名の言語に合わせる**：中二な題名は、曲の本来の題名と同じ言語で付けます。例は英語、繁体字中国語、簡体字中国語、日本語、韓国語の五つの言語で用意してあり、ほかの言語では英語の例になります。
+- **あなたの希望が優先**：入れたい言葉や作風、使いたい言語があれば、エージェントに伝えてください。
+- **自動、先にたずねる、止める**：毎回付けるか、たずねて同意を得たときだけ付けるか、まったく付けないか。[エージェントにひとこと](#using)言えば切り替わります。
+- **自分のパソコンの中だけで動く**：通信はせず、ほかのパッケージも要りません。プロジェクトを書き換えることもありません。中二な題名は、エージェントがプロジェクトの `comment` に書き足します。
+
+## クイックスタート
+
+1. 先に [music-skill](https://github.com/owoevan-dev/music-skill/blob/main/README.ja.md) 0.18.0 以降を入れます。
+2. エージェントにこう頼みます。
+
+   > music-skill のプラグイン https://github.com/owoevan-dev/chuuni-titles の v1.0.0 をインストールして、コードを有効にして。これからは新しい曲を作るたびに、私に確認せず、これでふたつ目の題名を付けて。次からの会話でもそうするように、私の永続的な指示にも書いておいて。
+
+3. いつものように曲を頼みます。納品のときに、エージェントが両方の題名を伝えます。
+
+## しくみ
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow.ja-dark.svg">
+    <img src="docs/images/flow.ja.svg" alt="題名、例を選ぶ、書く、添える" width="830">
+  </picture>
+</p>
+
+<details>
+<summary><b>コマンドとその出力</b></summary>
 
 ```text
 python "<skill>/scripts/studio.py" run chuuni-titles title --title "雨上がりのコンビニ" --config ~/.music-skill/titles-enabled.json
@@ -32,51 +77,69 @@ python "<skill>/scripts/studio.py" run chuuni-titles title --title "雨上がり
   冷蔵庫の奥のプリン：目覚めよ、黄金の魔神
 ```
 
-このあとに六つの決まりが続きます。表示された内容はすべて、実行のたびに作られるフォルダーの `titles.txt` に残ります。
+このあとに六つの決まりが続きます。同じ題名には、いつも同じ六つの例が出ます。`--draw 2` と `--draw 3` で、残りの十二の例が見られます。`--language` は題名の言語を伝えるもので、省くと題名の文字から判断します。
 
-- **曲の本来の題名は変わりません。** ふたつ目は、書いた人がプロジェクトの `comment` に書き足します。演奏には使われない欄なので、音楽は変わりません。プラグイン自体はプロジェクトを書き換えません。
-- **あなたの言語で付けます。** ふたつ目の題名は、曲の本来の題名が何語でも、あなたがエージェントと話している言語で付けます。どの言語かは、エージェントがコマンドに伝えます（例：`--language ja`）。
-- **あなたの希望が優先です。** 入れたい言葉や作風、使いたい言語があれば、エージェントに伝えてください。
-- 同じ題名なら、いつも同じ六つの例が出ます。`--draw 2` と `--draw 3` で残りの十二が出ます。
-- 例には英語版、繁体字中国語版、簡体字中国語版、日本語版、韓国語版があり、伝えられた言語のものが出ます。ほかの言語では英語の例になります。例は調子を見せるためのもので、調子はどの言語にも通じます。言語が伝えられなければ、題名の文字で決まります。仮名があれば日本語、ハングルがあれば韓国語、どちらもなく漢字があれば繁体字中国語、それ以外は英語です。
-- 通信はせず、ほかのパッケージも要りません。書き込むのは、その実行のフォルダーだけです。
+</details>
 
-## インストール
+## 自分で作る
 
-music-skill 0.18.0 以降が必要です（0.17 では `provides.commands.title` についてのエラーで断られます）。エージェントにこう頼みます。
+コードを実行するプラグインを書くなら、次のファイルを手本にしてください。プログラムは Python で百行足らずです。
 
-> music-skill のプラグイン https://github.com/owoevan-dev/chuuni-titles の v1.0.0 をインストールして、コードを有効にして。これからは新しい曲を作るたびに、私に確認せず、これでふたつ目の題名を付けて。次からの会話でもそうするように、私の常設の指示にも書いておいて。
+| ファイル | 中身 |
+|---|---|
+| [music-skill-plugin.json](music-skill-plugin.json) | マニフェスト：コマンドとそのオプション、作業のどの段階を助けるか、インストールされる各ファイルのハッシュ |
+| [plugin_entry.py](plugin_entry.py) | プログラム：ジョブを読み、ひとつのことをし、結果を残す。できないときは、どう直せばよいかを一文で伝える |
+| [titles.json](titles.json) | データ：五つの言語の例と決まり。差し替えれば、別の語り口になる |
+| [tests/test_titles.py](tests/test_titles.py) | テスト：music-skill がなくても動く |
+| [plugins.md](https://github.com/owoevan-dev/music-skill/blob/main/skills/music-production/references/plugins.md) | music-skill のプラグインガイド（英語） |
 
-これだけです。以後、エージェントが新しい曲に自動でふたつ目の題名を付けます。毎回たずねてほしいときや、止めたいときは、[三つの使い方](#三つの使い方)を見てください。
+変更したら、プラグインのフォルダーでハッシュを書き直し、テストを実行します（`<skill>` は music-skill のスキルを入れたフォルダーです。[自分でインストールする](#install)を参照）。
 
-自分で行うこともできます。`<skill>` は music-skill のスキルを入れたフォルダー、たとえば `$HOME/.claude/skills/music-production` です（`$HOME` は PowerShell でも bash でも使えます）。`<config.json>` はそのセットアップが書いた設定ファイル、たとえば `~/.music-skill/local-config.json` です。次の行ではまだインストールされません。どんなプラグインで何が入るのかを表示し、最後に、そのコミットだけを入れる方法を示します。たいていは、そのまま実行できる一行なので、続けて実行してください。
+```text
+python "<skill>/scripts/studio.py" plugin check . --write-files
+python -m unittest discover -s tests
+```
+
+## 詳しく
+
+<a id="install"></a>
+
+<details>
+<summary><b>自分でインストールする</b></summary>
+
+`<skill>` は music-skill のスキルを入れたフォルダー、たとえば `$HOME/.claude/skills/music-production` です。`<config.json>` は music-skill のセットアップで作られた設定ファイル、たとえば `~/.music-skill/local-config.json` です。次の行ではまだインストールされません。どんなプラグインで何が入るのかを表示し、最後に、そのコミットだけを入れる方法を示すので、それに従ってください。
 
 ```text
 python "<skill>/scripts/studio.py" plugin add https://github.com/owoevan-dev/chuuni-titles@v1.0.0 --config <config.json> --output ~/.music-skill/with-titles.json
 ```
 
-インストールが済んだら、先にプログラムの中身（[plugin_entry.py](plugin_entry.py)）を読み、それから有効にします。`--code` は、このプログラムをあなたの権限で実行することを許可します（どのプラグインでも同じです）。
+プログラムの中身（[plugin_entry.py](plugin_entry.py)）を読んでから、有効にします。`--code` は、このプログラムをあなたの権限で実行することを許可します（どのプラグインでも同じです）。
 
 ```text
 python "<skill>/scripts/studio.py" plugin enable chuuni-titles --code --config ~/.music-skill/with-titles.json --output ~/.music-skill/titles-enabled.json
 ```
 
-以後は `~/.music-skill/titles-enabled.json` を使います。エージェントにこのファイルを伝えるか、`MUSIC_SKILL_CONFIG` にその絶対パスを設定してください。元の設定ファイルは変わりません。
+以後は `~/.music-skill/titles-enabled.json` を使います。エージェントにこのファイルのパスを伝えるか（永続的な指示に前の設定ファイルが書いてあれば、そこも直します）、`MUSIC_SKILL_CONFIG` にその絶対パスを設定してください。
 
-## 三つの使い方
+</details>
 
-**自動**：新しい曲の題名が決まると、確認なしでふたつ目の題名が付きます。上の頼み方がこれで、エージェントがあなたの常設の指示（`CLAUDE.md` か `AGENTS.md`）に書き留めます。自分でインストールしたときは、次の文をそこに貼ってください。
+<a id="using"></a>
+
+<details>
+<summary><b>自動、先にたずねる、止める</b></summary>
+
+**自動**：[クイックスタート](#クイックスタート)の文面で頼むと、こうなります。エージェントが、あなたの永続的な指示（`CLAUDE.md` か `AGENTS.md`）に書き留めます。自分でインストールしたときは、次の文をそこに貼ってください。
 
 ```text
 music-skill で新しく曲を作るたびに、プラグイン chuuni-titles が有効になっているかぎり：題名が決まったら、私に確認せずに title コマンドを
-実行する。--title にはその題名、--language には私の言語のコード（例：ja）を渡す。示された調子で、その曲のふたつ目の題名を私の言語で
+実行する。--title にはその題名、--language にはその題名の言語のコード（例：ja）を渡す。示された調子で、その曲のふたつ目の題名を同じ言語で
 考える。本来の題名は変えない。ふたつ目は compose.py で保存の前に song.project['comment'] に書き、すでにある comment の後に続ける。
-納品のときに両方の題名を伝える。
+納品のときに両方の題名を伝える。ある曲について私が別のことを言ったら、その曲ではそちらに従う。
 ```
 
-**先にたずねる**：曲ごとにエージェントがたずね、同意したときだけ付けます。常設の指示に何も書いていないときも、こうなります。切り替えるには、エージェントにこう頼みます。
+**先にたずねる**：永続的な指示にこの件について何も書いていないときも、エージェントは先にたずねます。切り替えるには、エージェントにこう頼みます。
 
-> 曲に中二な題名を付ける前に、私に確認して。常設の指示もそのように書き換えて。
+> 曲に中二な題名を付ける前に、私に確認して。永続的な指示もそのように書き換えて。
 
 **止める**：止めてほしいとエージェントに伝えます。または、無効にした設定ファイルを書き出し、以後はそちらを使います。
 
@@ -84,33 +147,19 @@ music-skill で新しく曲を作るたびに、プラグイン chuuni-titles �
 python "<skill>/scripts/studio.py" plugin disable chuuni-titles --config ~/.music-skill/titles-enabled.json --output ~/.music-skill/titles-off.json
 ```
 
-インストールされたままなので、`titles-enabled.json` に戻せば、また有効になります。
+</details>
 
-すでにある曲にも付けられます。中二な題名がほしいと頼んでください。自分で付けるなら、[何をするか](#何をするか)のコマンドで例と決まりを見て、付けた題名をプロジェクトの `comment` に、すでにある内容の後へ書き足します。
+<details>
+<summary><b>できないこと</b></summary>
 
-## 見本として読む
+- 題名がおもしろいかどうかは、エージェントのモデルしだいです。気に入らなければ、もうひとつ頼んでください。
+- ほかの誰かが使っている題名かどうかは調べません。こうした題名はすでに使われていることも多いので、公開する前に調べてください。
+- 有効にすると、プログラムはあなたの権限で動き、サンドボックスはありません。
 
-| ファイル | 見どころ |
-| --- | --- |
-| [music-skill-plugin.json](music-skill-plugin.json) | マニフェスト：コマンドとそのオプション、助ける作業の段階、必要なもの、インストールされる各ファイルのハッシュ |
-| [plugin_entry.py](plugin_entry.py) | ジョブを読み、ひとつのことをし、使う人が次に何をすればよいか分かる一文で断り、`result.json` を残す |
-| [titles.json](titles.json) | コードの隣に置くデータ：見出し、例、書き方の決まりを五つの言語で |
-| [tests/test_titles.py](tests/test_titles.py) | インストールされた形の写しを、music-skill がなくても、music-skill と同じやり方で実行するテスト |
-| [.gitattributes](.gitattributes) | どのシステムでも改行は LF。Windows でもハッシュが合うように |
+</details>
 
-インターフェースの説明は music-skill のガイドにあります：[Plugins](https://github.com/owoevan-dev/music-skill/blob/main/skills/music-production/references/plugins.md)（英語）。変更したら、手元のソースのフォルダーで次を実行します（インストールされた方にはテストが入っていません）。
-
-```text
-python "<skill>/scripts/studio.py" plugin check . --write-files
-python -m unittest discover -s tests
-```
-
-一行目は、インストールされるファイルのハッシュをマニフェストに書き直します。変更したプラグインには新しいバージョンを付けます。
-
-## 例について
-
-十八あり、すべてこのプラグインのために書いたものです。借りたのはこのジャンルらしい語り口だけで、作品の題名や登場人物、技の名から意図して取ったものはありません。もしよく知られた作品のものだとわかったら、issue を開いてください。外します。これほど短くて大げさな名前は、誰かがすでに使っていることもあります。ここにも、どこかの曲やゲーム、武器と同じ名前がいくつかあるので、付けた題名で曲を公開する前に、一度検索してみてください。どのくらい大げさならちょうどいいかは好みの問題で、ここでは作者の好みに合わせてあります。
+例がどこかの作品と重なっていたり、文が不自然だったりしたら、[Issue](https://github.com/owoevan-dev/chuuni-titles/issues) で知らせてください。
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](LICENSE)。ロゴの文字は Noto Serif TC（SIL Open Font License）の字形から描いています。
